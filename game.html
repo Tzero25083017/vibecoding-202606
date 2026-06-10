@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ゲーム</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0a12;
+    --surface: #12121e;
+    --surface2: #1a1a2e;
+    --accent: #00f5ff;
+    --accent2: #ff006e;
+    --accent3: #ffbe0b;
+    --text: #e8e8ff;
+    --muted: #6666aa;
+    --glow: 0 0 20px rgba(0,245,255,0.4);
+    --glow2: 0 0 20px rgba(255,0,110,0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 4px);
+    pointer-events: none; z-index: 0;
+  }
+
+  #app {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 420px; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 16px 24px;
+  }
+
+  /* Header */
+  .header { width: 100%; padding: 18px 0 8px; text-align: center; }
+  .header h1 {
+    font-family: 'Orbitron', monospace; font-size: 18px; font-weight: 900;
+    letter-spacing: 4px; color: var(--accent); text-shadow: var(--glow); text-transform: uppercase;
+  }
+  .header-line { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin-top: 8px; opacity: 0.6; }
+
+  /* Round bar */
+  .round-bar { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 6px 0 4px; }
+  .round-badge { font-family: 'Orbitron', monospace; font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  .round-badge span { color: var(--accent); font-size: 16px; font-weight: 700; }
+  .dots { display: flex; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--muted); transition: all 0.3s; }
+  .dot.done   { background: var(--accent);  border-color: var(--accent);  box-shadow: 0 0 6px var(--accent); }
+  .dot.active { background: var(--accent2); border-color: var(--accent2); box-shadow: 0 0 8px var(--accent2); animation: pulse-dot 0.5s ease infinite alternate; }
+  @keyframes pulse-dot { to { transform: scale(1.3); } }
+
+  /* Beat info */
+  .beat-info { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .beat-info-item { font-family: 'Orbitron', monospace; font-size: 10px; letter-spacing: 1px; }
+  .beat-info-item .val { font-size: 14px; font-weight: 700; }
+  .bi-sound  .val { color: var(--accent); }
+  .bi-silent .val { color: rgba(255,255,255,0.25); }
+  .bi-target .val { color: var(--accent3); }
+
+  /* Beat track */
+  .beat-track {
+    width: 100%; height: 68px; background: var(--surface);
+    border: 1px solid rgba(0,245,255,0.15); border-radius: 12px;
+    position: relative; overflow: hidden; margin: 0 0 6px;
+  }
+  .beat-track-inner { display: flex; align-items: flex-end; height: 100%; padding: 8px 10px; gap: 3px; }
+  .beat-bar { flex: 1; border-radius: 3px 3px 0 0; min-height: 4px; transition: background 0.08s; }
+  .beat-bar.sound-passed   { background: rgba(0,245,255,0.18); }
+  .beat-bar.sound-upcoming { background: rgba(0,245,255,0.40); }
+  .beat-bar.sound-active   { background: var(--accent2) !important; box-shadow: 0 0 8px var(--accent2); }
+  .beat-bar.sound-target   { background: var(--accent3) !important; box-shadow: 0 0 14px var(--accent3); }
+  .beat-bar.silent-passed  { background: rgba(255,255,255,0.04); }
+  .beat-bar.silent-upcoming{ background: rgba(255,255,255,0.08); border: 1px dashed rgba(255,255,255,0.12); }
+  .silence-label {
+    position: absolute; left: 10px; top: 7px;
+    font-family: 'Orbitron', monospace; font-size: 9px;
+    color: rgba(255,255,255,0.25); letter-spacing: 1px;
+  }
+  .target-label {
+    position: absolute; right: 10px; top: 7px;
+    font-family: 'Orbitron', monospace; font-size: 9px;
+    color: var(--accent3); letter-spacing: 1px; text-shadow: 0 0 8px var(--accent3);
+  }
+
+  /* ===== Timer wrapper (relative container for overlay) ===== */
+  .timer-wrapper {
+    width: 100%; position: relative; margin: 4px 0 2px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .timer-label {
+    font-size: 10px; color: var(--muted); letter-spacing: 3px;
+    text-transform: uppercase; margin-bottom: 2px; font-family: 'Orbitron', monospace;
+  }
+  .timer-display {
+    font-family: 'Orbitron', monospace; font-size: 56px; font-weight: 900;
+    color: var(--text); letter-spacing: 2px; line-height: 1; transition: color 0.15s;
+  }
+  .timer-display.near   { color: var(--accent3); text-shadow: 0 0 20px rgba(255,190,11,0.5); }
+  .timer-display.danger { color: var(--accent2); text-shadow: 0 0 20px rgba(255,0,110,0.6); }
+  .timer-unit { font-size: 20px; color: var(--muted); }
+
+  /* ===== Mascot overlay ===== */
+  .timer-mask {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .timer-mask.visible { opacity: 1; pointer-events: auto; }
+
+  /* The whole mascot scene */
+  .mascot-scene {
+    display: flex; align-items: flex-end; gap: 6px;
+    animation: mascot-bounce 0.6s ease infinite alternate;
+  }
+  @keyframes mascot-bounce { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+
+  /* SVG character (inline) */
+  .mascot-svg { width: 52px; height: 64px; flex-shrink: 0; }
+
+  /* Sign board */
+  .mascot-sign {
+    background: var(--surface2);
+    border: 2px solid var(--accent3);
+    border-radius: 10px;
+    padding: 8px 14px;
+    position: relative;
+    box-shadow: 0 0 14px rgba(255,190,11,0.35);
+  }
+  /* speech-bubble pointer */
+  .mascot-sign::before {
+    content: '';
+    position: absolute; left: -10px; bottom: 16px;
+    border: 5px solid transparent;
+    border-right-color: var(--accent3);
+  }
+  .mascot-sign::after {
+    content: '';
+    position: absolute; left: -7px; bottom: 17px;
+    border: 4px solid transparent;
+    border-right-color: var(--surface2);
+  }
+  .sign-main {
+    font-family: 'Noto Sans JP', sans-serif; font-weight: 700;
+    font-size: 15px; color: var(--accent3); white-space: nowrap;
+    text-shadow: 0 0 8px rgba(255,190,11,0.5);
+  }
+  .sign-sub {
+    font-family: 'Orbitron', monospace; font-size: 9px;
+    color: var(--muted); letter-spacing: 1px; margin-top: 3px;
+    text-align: center;
+  }
+
+  /* Sweat drop animation on mascot when hiding */
+  @keyframes sweat { 0%,100%{opacity:0;transform:translateY(0)} 50%{opacity:1;transform:translateY(6px)} }
+
+  /* Target line */
+  .target-section { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; }
+  .target-section .label { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; font-family: 'Orbitron', monospace; }
+  .target-time { font-family: 'Orbitron', monospace; font-size: 22px; font-weight: 700; color: var(--accent3); text-shadow: 0 0 12px rgba(255,190,11,0.5); }
+
+  /* Score */
+  .score-section { width: 100%; margin: 4px 0 4px; }
+  .score-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .score-label { font-size: 10px; color: var(--muted); letter-spacing: 2px; font-family: 'Orbitron', monospace; }
+  .score-val   { font-size: 14px; font-family: 'Orbitron', monospace; color: var(--accent); }
+  .score-bar-bg { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.5s ease; }
+
+  /* History chips */
+  .history-mini { display: flex; gap: 4px; width: 100%; margin: 0 0 4px; flex-wrap: wrap; }
+  .h-chip { font-family: 'Orbitron', monospace; font-size: 9px; padding: 3px 7px; border-radius: 4px; letter-spacing: 1px; font-weight: 700; }
+  .h-chip.perfect { background: rgba(0,245,255,0.15); color: var(--accent); border: 1px solid rgba(0,245,255,0.3); }
+  .h-chip.good    { background: rgba(255,190,11,0.15); color: var(--accent3); border: 1px solid rgba(255,190,11,0.3); }
+  .h-chip.miss    { background: rgba(255,0,110,0.15); color: var(--accent2); border: 1px solid rgba(255,0,110,0.3); }
+
+  /* Result card */
+  .result-card {
+    width: 100%; background: var(--surface); border: 1px solid rgba(0,245,255,0.2);
+    border-radius: 16px; padding: 14px; margin: 4px 0; display: none;
+  }
+  .result-card.visible { display: block; animation: slide-up 0.3s ease; }
+  @keyframes slide-up { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  .result-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 13px; }
+  .result-row:last-child { border-bottom: none; }
+  .result-row .rlabel { color: var(--muted); letter-spacing: 1px; }
+  .result-row .rval { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 15px; }
+  .judgment { text-align: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .judgment-text { font-family: 'Orbitron', monospace; font-size: 30px; font-weight: 900; letter-spacing: 4px; animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  .judgment-text.perfect { color: var(--accent); text-shadow: var(--glow); }
+  .judgment-text.good    { color: var(--accent3); text-shadow: 0 0 16px rgba(255,190,11,0.5); }
+  .judgment-text.miss    { color: var(--accent2); text-shadow: var(--glow2); }
+  @keyframes pop-in { from { transform:scale(0.5); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+  /* Buttons */
+  .btn-area { width: 100%; display: flex; gap: 12px; margin-top: auto; padding-top: 10px; }
+  .btn {
+    flex: 1; height: 72px; border: none; border-radius: 16px;
+    font-family: 'Orbitron', monospace; font-size: 18px; font-weight: 900;
+    letter-spacing: 3px; cursor: pointer; transition: transform 0.08s;
+    text-transform: uppercase; overflow: hidden;
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn-start { background: linear-gradient(135deg,#00c4cc,#00f5ff); color: #001a1b; box-shadow: 0 4px 24px rgba(0,245,255,0.35); }
+  .btn-stop  { background: linear-gradient(135deg,#cc006e,#ff006e); color: #fff; box-shadow: 0 4px 24px rgba(255,0,110,0.35); }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-stop:not(:disabled) { animation: btn-pulse 0.8s ease infinite alternate; }
+  @keyframes btn-pulse {
+    from { box-shadow: 0 4px 24px rgba(255,0,110,0.35); }
+    to   { box-shadow: 0 4px 40px rgba(255,0,110,0.7), 0 0 0 4px rgba(255,0,110,0.15); }
+  }
+
+  /* Flash / modal */
+  #flash { position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0; transition: opacity 0.1s; }
+  #flash.show { opacity: 1; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 100; padding: 24px; display: none; }
+  .modal-overlay.show { display: flex; animation: fade-in 0.2s ease; }
+  @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+  .modal { background: var(--surface); border: 1px solid rgba(0,245,255,0.25); border-radius: 20px; padding: 28px 24px; text-align: center; max-width: 320px; width: 100%; animation: modal-pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  @keyframes modal-pop { from { transform:scale(0.7); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .modal-icon { font-size: 40px; margin-bottom: 12px; }
+  .modal-title { font-family: 'Orbitron', monospace; font-size: 17px; font-weight: 700; color: var(--accent); margin-bottom: 8px; letter-spacing: 2px; }
+  .modal-msg { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 20px; }
+  .modal-next { background: linear-gradient(135deg,#00c4cc,#00f5ff); color: #001a1b; border: none; border-radius: 12px; padding: 14px 32px; font-family: 'Orbitron', monospace; font-size: 14px; font-weight: 900; letter-spacing: 2px; cursor: pointer; width: 100%; transition: transform 0.08s; }
+  .modal-next:active { transform: scale(0.97); }
+
+  .idle-msg { font-size: 12px; color: var(--muted); text-align: center; letter-spacing: 2px; padding: 14px 0 4px; text-transform: uppercase; font-family: 'Orbitron', monospace; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <h1>Rhythm Reflex</h1>
+    <div class="header-line"></div>
+  </div>
+
+  <div class="round-bar">
+    <div class="round-badge">ROUND <span id="roundNum">1</span> / 8</div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="beat-info">
+    <div class="beat-info-item bi-sound">SOUND <div class="val" id="infoSound">8</div></div>
+    <div class="beat-info-item bi-silent" style="text-align:center">SILENT <div class="val" id="infoSilent">0</div></div>
+    <div class="beat-info-item bi-target" style="text-align:right">TARGET <div class="val">8.00s</div></div>
+  </div>
+
+  <div class="beat-track">
+    <div class="beat-track-inner" id="beatTrack"></div>
+    <div class="silence-label" id="silenceLabel" style="display:none">SILENT ▶</div>
+    <div class="target-label">◀ 8.00s</div>
+  </div>
+
+  <!-- Timer with mascot overlay -->
+  <div class="timer-wrapper">
+    <div class="timer-label">ELAPSED TIME</div>
+    <div class="timer-display" id="timerDisplay">0<span class="timer-unit">.</span>000</div>
+
+    <!-- Mascot overlay: shown when timer is hidden -->
+    <div class="timer-mask" id="timerMask">
+      <div class="mascot-scene">
+        <!-- Simple pixel-art style robot SVG -->
+        <svg class="mascot-svg" viewBox="0 0 52 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Antenna -->
+          <line x1="26" y1="2" x2="26" y2="10" stroke="#00f5ff" stroke-width="2"/>
+          <circle cx="26" cy="2" r="2.5" fill="#ff006e"/>
+          <!-- Head -->
+          <rect x="10" y="10" width="32" height="24" rx="6" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1.5"/>
+          <!-- Eyes -->
+          <rect x="15" y="17" width="8" height="6" rx="2" fill="#00f5ff" opacity="0.9"/>
+          <rect x="29" y="17" width="8" height="6" rx="2" fill="#00f5ff" opacity="0.9"/>
+          <!-- Eye shine -->
+          <rect x="20" y="18" width="2" height="2" rx="1" fill="white" opacity="0.8"/>
+          <rect x="34" y="18" width="2" height="2" rx="1" fill="white" opacity="0.8"/>
+          <!-- Mouth -->
+          <path d="M19 29 Q26 33 33 29" stroke="#ffbe0b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- Neck -->
+          <rect x="22" y="34" width="8" height="4" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1"/>
+          <!-- Body -->
+          <rect x="8" y="38" width="36" height="20" rx="5" fill="#12121e" stroke="#00f5ff" stroke-width="1.5"/>
+          <!-- Chest light -->
+          <circle cx="26" cy="48" r="4" fill="#ff006e" opacity="0.8"/>
+          <circle cx="26" cy="48" r="2" fill="#ff006e"/>
+          <!-- Arms -->
+          <rect x="0" y="40" width="8" height="14" rx="4" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1.2"/>
+          <rect x="44" y="40" width="8" height="14" rx="4" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1.2"/>
+          <!-- Hands raised (holding sign) -->
+          <circle cx="4" cy="40" r="3" fill="#00f5ff" opacity="0.7"/>
+          <circle cx="48" cy="40" r="3" fill="#00f5ff" opacity="0.7"/>
+          <!-- Sweat drop -->
+          <ellipse cx="40" cy="14" rx="2" ry="3" fill="#00f5ff" opacity="0.5" style="animation:sweat 1.2s ease infinite"/>
+          <!-- Legs -->
+          <rect x="13" y="58" width="10" height="6" rx="3" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1.2"/>
+          <rect x="29" y="58" width="10" height="6" rx="3" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1.2"/>
+        </svg>
+
+        <!-- Sign board -->
+        <div class="mascot-sign">
+          <div class="sign-main">？？？？？</div>
+          <div class="sign-sub">▶ COUNT IN YOUR HEAD ◀</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="target-section">
+    <div class="label">目標</div>
+    <div class="target-time">8.00s</div>
+  </div>
+
+  <div class="score-section" id="scoreSection" style="display:none">
+    <div class="score-row">
+      <span class="score-label">SCORE</span>
+      <span class="score-val" id="scoreVal">0</span>
+    </div>
+    <div class="score-bar-bg"><div class="score-bar-fill" id="scoreBar" style="width:0%"></div></div>
+  </div>
+
+  <div class="history-mini" id="historyMini"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-row"><span class="rlabel">目標時間</span><span class="rval" id="rTarget">—</span></div>
+    <div class="result-row"><span class="rlabel">押した時間</span><span class="rval" id="rPressed">—</span></div>
+    <div class="result-row"><span class="rlabel">差</span><span class="rval" id="rDiff">—</span></div>
+    <div class="judgment"><div class="judgment-text" id="judgmentText">—</div></div>
+  </div>
+
+  <div class="idle-msg" id="idleMsg">STARTを押してゲーム開始</div>
+
+  <div class="btn-area">
+    <button class="btn btn-start" id="btnStart" onclick="startRound()">START</button>
+    <button class="btn btn-stop"  id="btnStop"  disabled onclick="pressStop()">STOP</button>
+  </div>
+</div>
+
+<div id="flash"></div>
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon"  id="modalIcon">🎵</div>
+    <div class="modal-title" id="modalTitle">ROUND CLEAR</div>
+    <div class="modal-msg"   id="modalMsg"></div>
+    <button class="modal-next" id="modalBtn" onclick="closeModal()">NEXT ROUND ▶</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  Constants
+// ============================================================
+const TARGET      = 8.00;
+const TOTAL_HALF  = 16;   // 8 beats × 2 half-beats
+
+// Round idx 0 → 16 sound half-beats (8 beats audible)
+// Round idx 1 → 14 sound half-beats (7 beats audible)
+// ...
+// Round idx 7 →  2 sound half-beats (1 beat audible)
+function soundCount(idx) { return TOTAL_HALF - idx * 2; }
+
+// The elapsed time (in seconds) up to which the timer is VISIBLE per round
+// = number of audible beats (same as soundCount/2)
+function visibleUntil(idx) { return soundCount(idx) / 2; }   // seconds
+
+// ============================================================
+//  State
+// ============================================================
+let round         = 0;
+let running       = false;
+let startTime     = 0;
+let rafId         = null;
+let beatTimers    = [];
+let chimeTimerId  = null;
+let hideTimerId   = null;   // fires when timer display should be hidden
+let history       = [];
+let score         = 0;
+let audioCtx      = null;
+let timerHidden   = false;  // is the mascot overlay active?
+let stopped       = false;  // has player pressed STOP this round?
+
+// ============================================================
+//  Audio
+// ============================================================
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+function playTick(vol=0.55, freq=1200, dur=0.025) {
+  const ctx = getAudio();
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.connect(g); g.connect(ctx.destination);
+  o.type = 'square'; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+  o.start(); o.stop(ctx.currentTime + dur);
+}
+function playHalf() { playTick(0.22, 900, 0.018); }
+function playChime() {
+  const ctx = getAudio();
+  [1047, 1319, 1568].forEach((f, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = 'sine'; o.frequency.value = f;
+    const t = ctx.currentTime + i * 0.04;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.4, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+    o.start(t); o.stop(t + 0.65);
+  });
+}
+
+// ============================================================
+//  Beat scheduling
+// ============================================================
+function scheduleBeats(roundIdx) {
+  clearAllTimers();
+  const sc = soundCount(roundIdx);  // how many half-beat slots have sound
+
+  // Metronome ticks for audible half-beats only (no chime here)
+  for (let i = 0; i < sc; i++) {
+    const tMs = (i + 1) * 500;
+    if (i % 2 === 0) {
+      beatTimers.push(setTimeout(() => { playTick(); flashTrack(); }, tMs));
+    } else {
+      beatTimers.push(setTimeout(playHalf, tMs));
+    }
+  }
+
+  // Timer hide: fires right after the last audible beat
+  // (only needed when sc < TOTAL_HALF, i.e. round >= 1)
+  if (sc < TOTAL_HALF) {
+    const hideMs = sc * 500; // exactly when last tick has played
+    hideTimerId = setTimeout(hideTimer, hideMs);
+  }
+
+  // Chime: always at 8000ms
+  chimeTimerId = setTimeout(() => {
+    playChime();
+    flashTrack();
+    // Reveal timer again after chime so player can see result
+    revealTimer();
+  }, 8000);
+}
+
+function clearTimers()    { beatTimers.forEach(clearTimeout); beatTimers = []; }
+function clearChime()     { if (chimeTimerId !== null) { clearTimeout(chimeTimerId); chimeTimerId = null; } }
+function clearHideTimer() { if (hideTimerId  !== null) { clearTimeout(hideTimerId);  hideTimerId  = null; } }
+function clearAllTimers() { clearTimers(); clearChime(); clearHideTimer(); }
+
+function flashTrack() {
+  const t = document.getElementById('beatTrack');
+  t.style.borderColor = 'rgba(0,245,255,0.5)';
+  setTimeout(() => t.style.borderColor = '', 80);
+}
+
+// ============================================================
+//  Timer visibility
+// ============================================================
+function hideTimer() {
+  timerHidden = true;
+  document.getElementById('timerMask').classList.add('visible');
+}
+function revealTimer() {
+  timerHidden = false;
+  document.getElementById('timerMask').classList.remove('visible');
+}
+
+// ============================================================
+//  UI helpers
+// ============================================================
+function initDots() {
+  const c = document.getElementById('dots');
+  c.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i < round ? ' done' : i === round ? ' active' : '');
+    c.appendChild(d);
+  }
+}
+
+function buildBeatTrack(roundIdx) {
+  const track = document.getElementById('beatTrack');
+  track.innerHTML = '';
+  const sc = soundCount(roundIdx);
+
+  for (let i = 0; i < TOTAL_HALF; i++) {
+    const bar      = document.createElement('div');
+    bar.id         = 'bb' + i;
+    const isHalf   = (i % 2 !== 0);
+    const isSound  = (i < sc);
+    const baseH    = isHalf ? 26 : 46;
+    const h        = (i === TOTAL_HALF - 1) ? 58 : baseH;
+    bar.style.height = h + 'px';
+    bar.className  = 'beat-bar ' + (isSound ? 'sound-upcoming' : 'silent-upcoming');
+    track.appendChild(bar);
+  }
+
+  const silLbl = document.getElementById('silenceLabel');
+  if (sc < TOTAL_HALF) {
+    silLbl.style.display = 'block';
+    silLbl.style.left = ((sc / TOTAL_HALF) * 100 + 1) + '%';
+  } else {
+    silLbl.style.display = 'none';
+  }
+
+  document.getElementById('infoSound').textContent  = sc / 2;
+  document.getElementById('infoSilent').textContent = (TOTAL_HALF - sc) / 2;
+}
+
+function updateBeatTrack(elapsed, roundIdx) {
+  const sc          = soundCount(roundIdx);
+  const currentHalf = Math.floor(elapsed / 0.5);
+
+  for (let i = 0; i < TOTAL_HALF; i++) {
+    const bar     = document.getElementById('bb' + i);
+    if (!bar) continue;
+    const isSound = (i < sc);
+    bar.className = 'beat-bar';
+
+    if (i < currentHalf) {
+      bar.classList.add(isSound ? 'sound-passed' : 'silent-passed');
+    } else if (i === currentHalf) {
+      bar.classList.add(isSound ? 'sound-active' : 'silent-upcoming');
+    } else {
+      if (i === TOTAL_HALF - 1) bar.classList.add('sound-target');
+      else bar.classList.add(isSound ? 'sound-upcoming' : 'silent-upcoming');
+    }
+  }
+}
+
+function updateTimerDisplay(elapsed) {
+  if (timerHidden && !stopped) return;  // don't update text while hidden (unless stopped)
+  const sec = Math.floor(elapsed);
+  const ms  = Math.floor((elapsed - sec) * 1000).toString().padStart(3, '0');
+  const disp = document.getElementById('timerDisplay');
+  disp.innerHTML = `${sec}<span class="timer-unit">.</span>${ms}`;
+  disp.classList.remove('near', 'danger');
+  // colour hints only while visible
+  if (!timerHidden) {
+    const diff = TARGET - elapsed;
+    if (diff <= 0.3) disp.classList.add('danger');
+    else if (diff <= 1.5) disp.classList.add('near');
+  }
+}
+
+function showResult(pressed, diff, judgment) {
+  const sign = diff >= 0 ? '+' : '';
+  document.getElementById('rTarget').textContent  = TARGET.toFixed(2) + 's';
+  document.getElementById('rPressed').textContent = pressed.toFixed(3) + 's';
+  document.getElementById('rDiff').textContent    = sign + diff.toFixed(3) + 's';
+  const jEl = document.getElementById('judgmentText');
+  jEl.textContent = judgment;
+  jEl.className   = 'judgment-text ' + judgment.toLowerCase();
+  document.getElementById('resultCard').className = 'result-card visible';
+}
+
+function updateScore(judgment) {
+  const pts = judgment === 'PERFECT' ? 100 : judgment === 'GOOD' ? 60 : 20;
+  score += pts;
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('scoreBar').style.width = Math.min((score / 800) * 100, 100) + '%';
+  document.getElementById('scoreSection').style.display = 'block';
+}
+
+function addChip(judgment) {
+  const c = document.createElement('div');
+  c.className   = 'h-chip ' + judgment.toLowerCase();
+  c.textContent = judgment;
+  document.getElementById('historyMini').appendChild(c);
+}
+
+function flashScreen(color) {
+  const fl = document.getElementById('flash');
+  fl.style.background = color;
+  fl.classList.add('show');
+  setTimeout(() => fl.classList.remove('show'), 120);
+}
+
+// ============================================================
+//  Game logic
+// ============================================================
+function startRound() {
+  if (running) return;
+  getAudio();
+  running = true;
+  stopped = false;
+  timerHidden = false;
+  revealTimer();
+
+  document.getElementById('roundNum').textContent = round + 1;
+  document.getElementById('resultCard').className = 'result-card';
+  document.getElementById('idleMsg').style.display = 'none';
+  document.getElementById('btnStart').disabled = true;
+  document.getElementById('btnStop').disabled  = false;
+
+  initDots();
+  buildBeatTrack(round);
+  scheduleBeats(round);
+
+  startTime = performance.now();
+  tick();
+}
+
+function tick() {
+  const elapsed = (performance.now() - startTime) / 1000;
+  updateTimerDisplay(elapsed);
+  updateBeatTrack(elapsed, round);
+  rafId = requestAnimationFrame(tick);
+}
+
+function pressStop() {
+  if (!running) return;
+  running = false;
+  stopped = true;
+  cancelAnimationFrame(rafId);
+  clearTimers();       // cancel metronome ticks
+  clearHideTimer();    // cancel pending hide (already fired or not needed)
+  // chime timer keeps running — it will fire at 8.00s regardless
+
+  const elapsed  = (performance.now() - startTime) / 1000;
+  const diff     = elapsed - TARGET;
+  const absDiff  = Math.abs(diff);
+  const judgment = absDiff <= 0.10 ? 'PERFECT' : absDiff <= 0.30 ? 'GOOD' : 'MISS';
+
+  // Immediately reveal timer so player can see what they pressed
+  revealTimer();
+  // Update display with the pressed time
+  updateTimerDisplay(elapsed);
+
+  history.push({ round: round + 1, judgment });
+  showResult(elapsed, diff, judgment);
+  updateScore(judgment);
+  addChip(judgment);
+
+  if (judgment === 'PERFECT') flashScreen('rgba(0,245,255,0.2)');
+  else if (judgment === 'GOOD') flashScreen('rgba(255,190,11,0.18)');
+  else flashScreen('rgba(255,0,110,0.2)');
+
+  document.getElementById('btnStop').disabled = true;
+  setTimeout(() => showModal(judgment), 500);
+}
+
+function showModal(judgment) {
+  const isLast = (round === 7);
+  if (isLast) {
+    document.getElementById('modalIcon').textContent = '🏆';
+    document.getElementById('modalTitle').textContent = 'GAME OVER';
+    const p = history.filter(h => h.judgment === 'PERFECT').length;
+    const g = history.filter(h => h.judgment === 'GOOD').length;
+    document.getElementById('modalMsg').innerHTML =
+      `ゲーム終了！お疲れさまでした！<br><br>スコア: <strong>${score}</strong><br>PERFECT: ${p} &nbsp; GOOD: ${g}`;
+    document.getElementById('modalBtn').textContent = 'もう一度プレイ ↺';
+  } else {
+    const icons = { PERFECT: '✨', GOOD: '👍', MISS: '💨' };
+    document.getElementById('modalIcon').textContent = icons[judgment];
+    document.getElementById('modalTitle').textContent = `ROUND ${round + 1} CLEAR`;
+    const nextSc = soundCount(round + 1);
+    document.getElementById('modalMsg').innerHTML =
+      `難しくなりました！<br><br>次は最初の <strong>${nextSc / 2}拍</strong> だけ鳴ります。<br>残り ${(TOTAL_HALF - nextSc) / 2}拍 は無音！`;
+    document.getElementById('modalBtn').textContent = 'NEXT ROUND ▶';
+  }
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  round++;
+  if (round >= 8) { resetGame(); return; }
+
+  stopped = false;
+  timerHidden = false;
+  revealTimer();
+  document.getElementById('roundNum').textContent = round + 1;
+  document.getElementById('timerDisplay').innerHTML = '0<span class="timer-unit">.</span>000';
+  document.getElementById('timerDisplay').className = 'timer-display';
+  document.getElementById('resultCard').className = 'result-card';
+  document.getElementById('btnStart').disabled = false;
+  document.getElementById('btnStop').disabled  = true;
+  document.getElementById('idleMsg').style.display = 'block';
+  initDots();
+  buildBeatTrack(round);
+}
+
+function resetGame() {
+  clearAllTimers();
+  cancelAnimationFrame(rafId);
+  round = 0; score = 0; history = []; running = false; stopped = false; timerHidden = false;
+  revealTimer();
+  document.getElementById('roundNum').textContent = '1';
+  document.getElementById('timerDisplay').innerHTML = '0<span class="timer-unit">.</span>000';
+  document.getElementById('timerDisplay').className = 'timer-display';
+  document.getElementById('resultCard').className = 'result-card';
+  document.getElementById('btnStart').disabled = false;
+  document.getElementById('btnStop').disabled  = true;
+  document.getElementById('scoreSection').style.display = 'none';
+  document.getElementById('scoreVal').textContent = '0';
+  document.getElementById('scoreBar').style.width = '0%';
+  document.getElementById('historyMini').innerHTML = '';
+  document.getElementById('idleMsg').style.display = 'block';
+  initDots();
+  buildBeatTrack(0);
+}
+
+// Init
+initDots();
+buildBeatTrack(0);
+</script>
+</body>
+</html>
