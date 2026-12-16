@@ -1,0 +1,571 @@
+fileFormatVersion: 2
+guid: 38bfabaac3a51fc42994d9756021fc8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2767602041429046612
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_0
+  - first:
+      213: -4354018550309986810
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_1
+  - first:
+      213: -2168261960842505313
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_2
+  - first:
+      213: 5470733741256067385
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_3
+  - first:
+      213: -858165003707242253
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_4
+  - first:
+      213: 3910018265737692940
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_5
+  - first:
+      213: 530232454463446664
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_6
+  - first:
+      213: -2527480074112211660
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_7
+  - first:
+      213: 1767179020677081967
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_8
+  - first:
+      213: -2396789914332491813
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_9
+  - first:
+      213: -3522949122716703064
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_10
+  - first:
+      213: -8907223459445393144
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_11
+  - first:
+      213: 8367931898938163977
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_12
+  - first:
+      213: -746896151559106306
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_13
+  - first:
+      213: 8995340194933418367
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_14
+  - first:
+      213: 5201749262710932184
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_15
+  - first:
+      213: -586525015280045406
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_16
+  - first:
+      213: 5817346342522570805
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_17
+  - first:
+      213: 7142466311515702244
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_18
+  - first:
+      213: -6199434795656238782
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_19
+  - first:
+      213: 8824398426356619986
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_20
+  - first:
+      213: 3517134722140242267
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_21
+  - first:
+      213: 6429836838912476434
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_22
+  - first:
+      213: -8816152397990922601
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_23
+  - first:
+      213: 8256853141037219157
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_24
+  - first:
+      213: -3196142978331008222
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_25
+  - first:
+      213: -2303230851092509302
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_26
+  - first:
+      213: -1376615697662603342
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_27
+  - first:
+      213: -4938025328330071648
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_28
+  - first:
+      213: -8239361135522990556
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_29
+  - first:
+      213: -558838779297853557
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_30
+  - first:
+      213: 4638775423400998481
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_31
+  - first:
+      213: 1276819258976331910
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_32
+  - first:
+      213: 5463434708419091533
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_33
+  - first:
+      213: 7356337092039733294
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_34
+  - first:
+      213: -24079263978096047
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_35
+  - first:
+      213: -2207989335130363854
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_36
+  - first:
+      213: -9137574296863768356
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_37
+  - first:
+      213: 766648971844775464
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_38
+  - first:
+      213: 1959087835376084751
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_39
+  - first:
+      213: 1866222557655037740
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_40
+  - first:
+      213: -4317775204647755361
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_41
+  - first:
+      213: 8392241612067769724
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_42
+  - first:
+      213: 5995365473348619421
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_43
+  - first:
+      213: 2367232598957318426
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_44
+  - first:
+      213: -3374404287394489804
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_45
+  - first:
+      213: 7860190973932892566
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_46
+  - first:
+      213: -7292227695248666545
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_47
+  - first:
+      213: 4280986950606201480
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_48
+  - first:
+      213: 7465324549747201259
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_49
+  - first:
+      213: -3313780865140113628
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_50
+  - first:
+      213: 3536437969748220453
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_51
+  - first:
+      213: -6626291109339016396
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_52
+  - first:
+      213: 8206928840153220416
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_53
+  - first:
+      213: -814948481880035799
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_54
+  - first:
+      213: 9176634107704922447
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_55
+  - first:
+      213: -3178806755680188244
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_56
+  - first:
+      213: -4480373779320043276
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_57
+  - first:
+      213: 6449401805012637056
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_58
+  - first:
+      213: -7258242291156386327
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_59
+  - first:
+      213: 7861748698490266881
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_60
+  - first:
+      213: 9094156989705308486
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_61
+  - first:
+      213: 5584081656500739035
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_62
+  - first:
+      213: -7240051143149734923
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_63
+  - first:
+      213: -4163391247833273354
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_64
+  - first:
+      213: 116700310634197070
+    second: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_58
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 135
+        width: 264
+        height: 290
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0859a8175c0e08950800000000000000
+      internalID: 6449401805012637056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_59
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 131
+        width: 277
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9edf7ed871b854b90800000000000000
+      internalID: -7258242291156386327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_60
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 128
+        width: 259
+        height: 284
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105e6e6b9ca8a1d60800000000000000
+      internalID: 7861748698490266881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_61
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 135
+        width: 261
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6494507699fe43e70800000000000000
+      internalID: 9094156989705308486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_62
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 63
+        width: 53
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdb508c4ea4ae7d40800000000000000
+      internalID: 5584081656500739035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_63
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 63
+        width: 57
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f336e048db268b90800000000000000
+      internalID: -7240051143149734923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_64
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 61
+        width: 59
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb6debf7b9a836c0800000000000000
+      internalID: -4163391247833273354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_65
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 63
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e407780705a9e9100800000000000000
+      internalID: 116700310634197070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 764360d81f129d14f92eb62bcf02374c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_0: 2767602041429046612
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_1: -4354018550309986810
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_10: -3522949122716703064
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_11: -8907223459445393144
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_12: 8367931898938163977
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_13: -746896151559106306
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_14: 8995340194933418367
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_15: 5201749262710932184
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_16: -586525015280045406
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_17: 5817346342522570805
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_18: 7142466311515702244
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_19: -6199434795656238782
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_2: -2168261960842505313
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_20: 8824398426356619986
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_21: 3517134722140242267
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_22: 6429836838912476434
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_23: -8816152397990922601
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_24: 8256853141037219157
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_25: -3196142978331008222
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_26: -2303230851092509302
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_27: -1376615697662603342
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_28: -4938025328330071648
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_29: -8239361135522990556
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_3: 5470733741256067385
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_30: -558838779297853557
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_31: 4638775423400998481
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_32: 1276819258976331910
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_33: 5463434708419091533
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_34: 7356337092039733294
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_35: -24079263978096047
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_36: -2207989335130363854
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_37: -9137574296863768356
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_38: 766648971844775464
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_39: 1959087835376084751
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_4: -858165003707242253
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_40: 1866222557655037740
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_41: -4317775204647755361
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_42: 8392241612067769724
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_43: 5995365473348619421
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_44: 2367232598957318426
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_45: -3374404287394489804
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_46: 7860190973932892566
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_47: -7292227695248666545
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_48: 4280986950606201480
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_49: 7465324549747201259
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_5: 3910018265737692940
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_50: -3313780865140113628
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_51: 3536437969748220453
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_52: -6626291109339016396
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_53: 8206928840153220416
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_54: -814948481880035799
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_55: 9176634107704922447
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_56: -3178806755680188244
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_57: -4480373779320043276
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_58: 6449401805012637056
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_59: -7258242291156386327
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_6: 530232454463446664
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_60: 7861748698490266881
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_61: 9094156989705308486
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_62: 5584081656500739035
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_63: -7240051143149734923
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_64: -4163391247833273354
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_65: 116700310634197070
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_66: -502910273
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_7: -2527480074112211660
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_8: 1767179020677081967
+      0df13c7b-abb0-4e57-8e8f-1b43dd7408e0_9: -2396789914332491813
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aab160ab2b39420e8316ac7c46594868, type: 3}
+  m_Name: EconomyBalance
+  m_EditorClassIdentifier:
+  baseKillGold: 1
+  goldPerWord: 3
+  maxRewardWordCount: 5
+  maps:
+  - bigMapId: 6a0f3f0fe5394598a5f41d03ca83c6a4
+    bigMapOrder: 1
+    materialName: "砂漠の強化石"
+    chapterName: "第1章"
+    idealTotalHourlyIncome: 1500
+    targetBattleIncome: 1319
+    useTargetIncomeRatio: 1
+    manualMultiplier: 1
+  - bigMapId: d77e159d7f7b40c686d72da2ae966a3a
+    bigMapOrder: 2
+    materialName: "第2章の強化石"
+    chapterName: "第2章"
+    idealTotalHourlyIncome: 1700
+    targetBattleIncome: 1494
+    useTargetIncomeRatio: 1
+    manualMultiplier: 1.13267626990144
+  - bigMapId: 4c364b8d3e74426f91a049d25f6465fa
+    bigMapOrder: 3
+    materialName: "第3章の強化石"
+    chapterName: "第3章"
+    idealTotalHourlyIncome: 1900
+    targetBattleIncome: 1670
+    useTargetIncomeRatio: 1
+    manualMultiplier: 1.2661106899166
+  - bigMapId: 
+    bigMapOrder: 4
+    materialName: "第4章の強化石"
+    chapterName: "第4章"
+    idealTotalHourlyIncome: 2100
+    targetBattleIncome: 1846
+    useTargetIncomeRatio: 1
+    manualMultiplier: 1.39954510993177
+  - bigMapId: 
+    bigMapOrder: 5
+    materialName: "第5章の強化石"
+    chapterName: "第5章"
+    idealTotalHourlyIncome: 2300
+    targetBattleIncome: 2022
+    useTargetIncomeRatio: 1
+    manualMultiplier: 1.53297952994693
+  - bigMapId: 
+    bigMapOrder: 6
+    materialName: "第6章の強化石"
+    chapterName: "第6章"
+    idealTotalHourlyIncome: 2500
+    targetBattleIncome: 2198
+    useTargetIncomeRatio: 1
+    manualMultiplier: 1.66641394996209
+  - bigMapId: 
+    bigMapOrder: 7
+    materialName: "第7章の強化石"
+    chapterName: "第7章"
+    idealTotalHourlyIncome: 2700
+    targetBattleIncome: 2373
+    useTargetIncomeRatio: 1
+    manualMultiplier: 1.79909021986353
+  - bigMapId: 
+    bigMapOrder: 8
+    materialName: "第8章の強化石"
+    chapterName: "第8章"
+    idealTotalHourlyIncome: 2900
+    targetBattleIncome: 2549
+    useTargetIncomeRatio: 1
+    manualMultiplier: 1.9325246398787
+  - bigMapId: 
+    bigMapOrder: 9
+    materialName: "第9章の強化石"
+    chapterName: "第9章"
+    idealTotalHourlyIncome: 3100
+    targetBattleIncome: 2725
+    useTargetIncomeRatio: 1
+    manualMultiplier: 2.06595905989386
+  - bigMapId: 
+    bigMapOrder: 10
+    materialName: "第10章の強化石"
+    chapterName: "第10章"
+    idealTotalHourlyIncome: 3400
+    targetBattleIncome: 2989
+    useTargetIncomeRatio: 1
+    manualMultiplier: 2.2661106899166
+  decayPerStage: 0.05
+  minimumRewardMultiplier: 0.1
+  enableFirstWordReward: 0
+  firstWordRewardGold: 5
+  enableLearningCompletionReward: 0
+  learningCompletionRewardGold: 20
+  ordinaryBossBaseGold: 60
+  finalBossBaseGold: 60
+  ordinaryBossFirstClearGold: 0
+  finalBossFirstClearGold: 0
+  enableBossFirstClearExtra: 0
+  applyBossAccuracyModifier: 0
+  applyMapMultiplierToBoss: 0
+  bossGoldMultiplier: 1
+  bossOverrides:
+  - stageId: 68cd8975f7c04ddc898e7c4796e436df
+    baseGold: 60
+  - stageId: 36fca8b148c64def99535fae95e684c5
+    baseGold: 80
+  - stageId: 09dd40e3fa4c4043a71b3813682890d1
+    baseGold: 120
+  gachaPrice: 100
+  dismantleR: 10
+  dismantleSR: 30
+  dismantleSSR: 100
+  baseEnhancementCost: 10
+  enhancementCostPerLevel: 2
+  maxEnhancementLevel: 50
+  dismantleN: 0
+  enhancementMaterialCosts: 0200000002000000030000000400000005000000
