@@ -16,6 +16,8 @@ public partial class GachaSystem : MonoBehaviour
     public class Equipment
     {
         public string id;
+        public string instanceId;
+        public bool isLocked;
         public string displayName;
         public Rarity rarity;
         public int atk;
@@ -63,6 +65,8 @@ public partial class GachaSystem : MonoBehaviour
         public List<string> economicWordIds=new List<string>(), economicBossIds=new List<string>();
         public bool economicHistoryInitialized;
         public int highestEconomicProgress;
+        public List<MaterialBalance> materials=new List<MaterialBalance>();
+        public List<MaterialReceipt> materialReceipts=new List<MaterialReceipt>();
         public List<Equipment> inventory = new List<Equipment>();
         public int equippedIndex = -1; // Weapon alias retained for old callers/saves.
         public int loadoutVersion;
@@ -192,6 +196,7 @@ public partial class GachaSystem : MonoBehaviour
             string.IsNullOrWhiteSpace(item.displayName) || !Enum.IsDefined(typeof(Rarity), item.rarity) ||
             item.atk < 0 || item.def < 0 || item.maxHp < 0 || item.spd < 0 || !Enum.IsDefined(typeof(EquipmentSlot), item.slot)) return -1;
         Equipment copy = JsonUtility.FromJson<Equipment>(JsonUtility.ToJson(item));
+        copy.instanceId=Guid.NewGuid().ToString("N");
         data.inventory.Add(copy);
         Save();
         RefreshUI();
@@ -219,6 +224,7 @@ public partial class GachaSystem : MonoBehaviour
     {
         if(catalogAsset==null)catalogAsset=Resources.Load<WordRpg.EquipmentData.EquipmentCatalog>("Equipment/EquipmentCatalog");
         Load();
+        RecoverPendingBossMaterials();
         RefreshPermanentStats();
         RefreshUI();
     }
@@ -461,6 +467,7 @@ public partial class GachaSystem : MonoBehaviour
         return new Equipment
         {
             id = definition.id,
+            instanceId = Guid.NewGuid().ToString("N"),
             displayName = definition.displayName,
             rarity = definition.rarity,
             slot = definition.id == "SR_1" && definition.slot == EquipmentSlot.Weapon ? EquipmentSlot.UpperBody : definition.slot,
@@ -554,6 +561,10 @@ public partial class GachaSystem : MonoBehaviour
         }
         if(!string.IsNullOrEmpty(json) && !PlayerPrefs.HasKey(SaveKey+".BeforeEconomyV1"))
         {PlayerPrefs.SetString(SaveKey+".BeforeEconomyV1",json);PlayerPrefs.Save();}
+        if(!string.IsNullOrEmpty(json) && !PlayerPrefs.HasKey(SaveKey+".BeforeEquipmentV1"))
+        {PlayerPrefs.SetString(SaveKey+".BeforeEquipmentV1",json);PlayerPrefs.Save();}
+        if(!string.IsNullOrEmpty(json) && !PlayerPrefs.HasKey(SaveKey+".BeforeBigMapMaterialsV2"))
+        {PlayerPrefs.SetString(SaveKey+".BeforeBigMapMaterialsV2",json);PlayerPrefs.Save();}
         InitializeEconomySave();
         Save(); // Additive migration never reorders or removes inventory.
 

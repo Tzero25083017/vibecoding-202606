@@ -7,6 +7,19 @@ public partial class WordJudge
     private string normalEconomicSessionId;
     private bool normalEnemyGoldSettled;
     private double battleMapGoldMultiplier=1, battleProgressGoldMultiplier=1;
+    public int RefreshSharedEconomicProgress(){EnsureMapProgressLoaded();return SharedUnlockedEconomicProgress();}
+    public bool IsSharedBigMapUnlocked(string bigMapId)
+    {
+        if(string.IsNullOrWhiteSpace(bigMapId))return false;
+        EnsureMapProgressLoaded();
+        foreach(var stage in maps)
+        {
+            if(stage==null || stage.bigMapId!=bigMapId)continue;
+            foreach(LearningLanguage language in Enum.GetValues(typeof(LearningLanguage)))
+                if(BossProgression.GetStageState(stage.stageId,language)?.unlocked==true)return true;
+        }
+        return false;
+    }
     private int SharedUnlockedEconomicProgress()
     {
         int highest=0;
@@ -60,6 +73,7 @@ public partial class WordJudge
     {
         if(gachaSystem==null || LastBossResult==null || !LastBossResult.victory)return;
         gachaSystem.RewardBossGold(LastBossResult,CurrentMap,Balance.IsFinalBoss(CurrentMap),battleMapGoldMultiplier,battleProgressGoldMultiplier);
+        gachaSystem.TryClaimBossMaterial(LastBossResult);
         SharedUnlockedEconomicProgress(); // Persist the newly unlocked shared high-water mark.
     }
 }

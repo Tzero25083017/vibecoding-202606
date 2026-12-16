@@ -25,11 +25,13 @@ public partial class GachaSystem
         if(data.economicWordIds==null)data.economicWordIds=new List<string>();
         if(data.economicBossIds==null)data.economicBossIds=new List<string>();
         if(string.IsNullOrEmpty(data.goldRemainder))data.goldRemainder="0";
+        InitializeEquipmentUpgradeSave();
         RebuildEconomicIndices();
     }
     private void RebuildEconomicIndices()
     {
         goldTransactionIds.Clear();economicWordIds.Clear();economicBossIds.Clear();
+        RebuildMaterialReceiptIndex();
         foreach(var transaction in data.goldTransactions)if(transaction!=null && !string.IsNullOrEmpty(transaction.id))goldTransactionIds.Add(transaction.id);
         foreach(string id in data.economicWordIds)if(!string.IsNullOrEmpty(id))economicWordIds.Add(id);
         foreach(string id in data.economicBossIds)if(!string.IsNullOrEmpty(id))economicBossIds.Add(id);
