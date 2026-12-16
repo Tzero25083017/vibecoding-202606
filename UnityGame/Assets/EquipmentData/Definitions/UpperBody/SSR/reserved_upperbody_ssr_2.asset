@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b13383bf36ac4da9a225cf76ea690198, type: 3}
+  m_Name: reserved_upperbody_ssr_2
+  m_EditorClassIdentifier:
+  equipmentId: "reserved.upperbody.ssr.2"
+  equipmentName: "SSR UpperBody 2（設定待ち）"
+  slot: 2
+  rarity: 3
+  iconSprite: {fileID: 0}
+  equippedSprite: {fileID: 0}
+  availableInGacha: 0
+  atk: 0
+  maxAtk: 0
+  def: 7
+  maxDef: 7
+  hp: 66
+  maxHP: 66
+  spd: 0
+  maxSpd: 0
+  appearanceId: reserved.upperbody.ssr.2
+  attackEffectId: reserved.upperbody.ssr.2
+  specialEffectId: 
+  specialEffectDescription: 

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2318dc2bc8ca42849823dd09856158e4, type: 3}
+  m_Name: Fire_SSR
+  m_EditorClassIdentifier: Assembly-CSharp::WordRpg.Magic.MagicVisualProfile
+  profileId: Magic/Fire/SSR
+  settings:
+    element: 0
+    rarity: 3
+    staffSprite: {fileID: 21300000, guid: c1f144755f5fc3f4980d9c5e77c9947d, type: 3}
+    crystalOffset: {x: 0.25, y: 1, z: 0}
+    coreSprite: {fileID: 21300000, guid: 35b1417030b18594783b4ff5db7af4ef, type: 3}
+    impactFrames:
+    - {fileID: 5838690487585382102, guid: 034dccb5ab0f6a4408405dddf1157dca, type: 3}
+    - {fileID: 2912065134375024089, guid: 034dccb5ab0f6a4408405dddf1157dca, type: 3}
+    - {fileID: 2149313183507242163, guid: 034dccb5ab0f6a4408405dddf1157dca, type: 3}
+    - {fileID: -2666882680432870540, guid: 034dccb5ab0f6a4408405dddf1157dca, type: 3}
+    - {fileID: -7769254484576812942, guid: 034dccb5ab0f6a4408405dddf1157dca, type: 3}
+    - {fileID: -5623080056597879961, guid: 034dccb5ab0f6a4408405dddf1157dca, type: 3}
+    - {fileID: -1648334716361060864, guid: 034dccb5ab0f6a4408405dddf1157dca, type: 3}
+    - {fileID: 6801247720176834391, guid: 034dccb5ab0f6a4408405dddf1157dca, type: 3}
+    effectPrefab: {fileID: 2649580741563677132, guid: 4bf32c53fe16131468eb9dcbcd1dad6a, type: 3}
+    canvasSize: 96
+    logicalPixelsPerUnit: 24
+    framesPerSecond: 12
+    particleCount: 64
+    ringCount: 3
+    trailLayers: 3
+    trailLength: 28
+    rotationSpeed: 1.85
+    sizeMultiplier: 1.6
+    impactLifetime: 0.25
+    shockwaveLayers: 3
+    shakeStrength: 0.083333336
+    shakeDuration: 0.12
+    outline:
+      serializedVersion: 2
+      rgba: 4279833136
+    red:
+      serializedVersion: 2
+      rgba: 4280756161
+    orange:
+      serializedVersion: 2
+      rgba: 4279985399
+    yellow:
+      serializedVersion: 2
+      rgba: 4282303743
+    highlight:
+      serializedVersion: 2
+      rgba: 4289327359
+    flightSound: {fileID: 0}
+    impactSound: {fileID: 0}
