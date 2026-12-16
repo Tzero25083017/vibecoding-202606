@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0376a29d82a244a09c3691354f1a0de1, type: 3}
+  m_Name: CombatBalance
+  m_EditorClassIdentifier:
+  configurationVersion: V2-boss-20-30
+  normalHP: {x: 40, y: 25, z: 2}
+  normalATK: {x: 5, y: 3, z: 0.3}
+  normalDEF: {x: 0, y: 5, z: 0.5}
+  bossHP: {x: 600, y: 350, z: 30}
+  bossATK: {x: 8, y: 5, z: 0.5}
+  bossDEF: {x: 5, y: 6, z: 0.5}
+  standardATK: {x: 20, y: 15, z: 1}
+  standardEffectiveHP: {x: 150, y: 65, z: 5}
+  officialReviewWords: 50
+  ordinaryBossReviewWords: 20
+  finalBossReviewWords: 30
+  bossHPReferenceWords: 50
+  finalBossBaseMaterialValue: 20
+  legacyTestStageIds:
+  - 68cd8975f7c04ddc898e7c4796e436df
+  - 36fca8b148c64def99535fae95e684c5
+  - 09dd40e3fa4c4043a71b3813682890d1
+  minimumInitialAccuracy: 0.6
+  adaptHPToQuestionCount: 1
+  hpGrowthExponent: 0.4
+  attackGrowthExponent: 0.2
+  baseMaterialValue: 10
+  overkillThresholds: {x: 100, y: 300, z: 1000}
+  overkillRates: {x: 0.2, y: 0.15, z: 0.1, w: 0.05}

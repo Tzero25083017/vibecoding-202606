@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b13383bf36ac4da9a225cf76ea690198, type: 3}
+  m_Name: R_0
+  m_EditorClassIdentifier:
+  equipmentId: "R_0"
+  equipmentName: "R I Weapon"
+  slot: 0
+  rarity: 1
+  iconSprite: {fileID: 21300000, guid: 3312238f659e0da43bec0c61d3fa5295, type: 3}
+  equippedSprite: {fileID: 21300000, guid: 3312238f659e0da43bec0c61d3fa5295, type: 3}
+  availableInGacha: 1
+  atk: 10
+  maxAtk: 10
+  def: 0
+  maxDef: 0
+  hp: 0
+  maxHP: 0
+  spd: 0
+  maxSpd: 0
+  appearanceId: R_0
+  attackEffectId: R_0
+  specialEffectId: 
+  specialEffectDescription: 
