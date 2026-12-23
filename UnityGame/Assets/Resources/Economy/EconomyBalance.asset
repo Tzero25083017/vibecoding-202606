@@ -18,60 +18,80 @@ MonoBehaviour:
   maps:
   - bigMapId: 6a0f3f0fe5394598a5f41d03ca83c6a4
     bigMapOrder: 1
+    materialName: "砂漠の強化石"
+    chapterName: "第1章"
     idealTotalHourlyIncome: 1500
     targetBattleIncome: 1319
     useTargetIncomeRatio: 1
     manualMultiplier: 1
   - bigMapId: d77e159d7f7b40c686d72da2ae966a3a
     bigMapOrder: 2
+    materialName: "第2章の強化石"
+    chapterName: "第2章"
     idealTotalHourlyIncome: 1700
     targetBattleIncome: 1494
     useTargetIncomeRatio: 1
     manualMultiplier: 1.13267626990144
   - bigMapId: 4c364b8d3e74426f91a049d25f6465fa
     bigMapOrder: 3
+    materialName: "第3章の強化石"
+    chapterName: "第3章"
     idealTotalHourlyIncome: 1900
     targetBattleIncome: 1670
     useTargetIncomeRatio: 1
     manualMultiplier: 1.2661106899166
   - bigMapId: 
     bigMapOrder: 4
+    materialName: "第4章の強化石"
+    chapterName: "第4章"
     idealTotalHourlyIncome: 2100
     targetBattleIncome: 1846
     useTargetIncomeRatio: 1
     manualMultiplier: 1.39954510993177
   - bigMapId: 
     bigMapOrder: 5
+    materialName: "第5章の強化石"
+    chapterName: "第5章"
     idealTotalHourlyIncome: 2300
     targetBattleIncome: 2022
     useTargetIncomeRatio: 1
     manualMultiplier: 1.53297952994693
   - bigMapId: 
     bigMapOrder: 6
+    materialName: "第6章の強化石"
+    chapterName: "第6章"
     idealTotalHourlyIncome: 2500
     targetBattleIncome: 2198
     useTargetIncomeRatio: 1
     manualMultiplier: 1.66641394996209
   - bigMapId: 
     bigMapOrder: 7
+    materialName: "第7章の強化石"
+    chapterName: "第7章"
     idealTotalHourlyIncome: 2700
     targetBattleIncome: 2373
     useTargetIncomeRatio: 1
     manualMultiplier: 1.79909021986353
   - bigMapId: 
     bigMapOrder: 8
+    materialName: "第8章の強化石"
+    chapterName: "第8章"
     idealTotalHourlyIncome: 2900
     targetBattleIncome: 2549
     useTargetIncomeRatio: 1
     manualMultiplier: 1.9325246398787
   - bigMapId: 
     bigMapOrder: 9
+    materialName: "第9章の強化石"
+    chapterName: "第9章"
     idealTotalHourlyIncome: 3100
     targetBattleIncome: 2725
     useTargetIncomeRatio: 1
     manualMultiplier: 2.06595905989386
   - bigMapId: 
     bigMapOrder: 10
+    materialName: "第10章の強化石"
+    chapterName: "第10章"
     idealTotalHourlyIncome: 3400
     targetBattleIncome: 2989
     useTargetIncomeRatio: 1
@@ -104,3 +124,5 @@ MonoBehaviour:
   baseEnhancementCost: 10
   enhancementCostPerLevel: 2
   maxEnhancementLevel: 50
+  dismantleN: 0
+  enhancementMaterialCosts: 0200000002000000030000000400000005000000

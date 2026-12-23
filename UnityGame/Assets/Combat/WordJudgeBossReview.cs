@@ -179,7 +179,7 @@ public partial class WordJudge
         double liveAccuracy=answered>0?bossInitialCorrect/(double)answered:0;
         string liveAccuracyText=answered>0?liveAccuracy.ToString("P0"):"—";
         double value=BossRewardMath.DropValue(overkill,liveAccuracy,true,Balance,Balance.MaterialBase(CurrentMap));
-        string material=value>=100 ? $"確定 {Math.Floor(value/100):0}個 ＋ {value%100:0.#}%" : $"{value:0.#}%";
+        string material=$"{value:0.#}%（最大1個）";
         if(answered==0)material="—";
         string mode=BossState==BossBattleState.CORRECTION ? $"訂正：残り{bossCorrections.Count}語" : $"復習進捗：{bossOfficialAttempted.Count} / {requiredBossReviews}";
         string overkillText=BossState==BossBattleState.OVERKILL ? $"<color=#FFD45A>OVERKILL：+{overkill:0.#}%</color>" : $"OVERKILL：+{overkill:0.#}%";
@@ -195,15 +195,26 @@ public partial class WordJudge
             firstClear=victory&&!bossWasClearedAtStart,failureReason=victory?string.Empty:BossFailureReason(),lockedMaxHP=lockedBoss.maxHP,effectiveDamage=bossEffectiveDamage,
             overkillPercent=BossRewardMath.Overkill(bossEffectiveDamage,lockedBoss.maxHP),officialQuestionCount=requiredBossReviews,
             initialCorrectCount=bossInitialCorrect,initialWrongOrTimeoutCount=Math.Max(0,bossOfficialAttempted.Count-bossInitialCorrect),
-            initialAccuracy=InitialBossAccuracy,correctionComplete=bossCorrections.Count==0,materialTier=Mathf.Clamp(CurrentMap.bigMapOrder,1,10)};
+            initialAccuracy=InitialBossAccuracy,correctionComplete=bossCorrections.Count==0,materialTier=CurrentMap.bigMapOrder};
         result.enhancementFrom=(result.materialTier-1)*5;result.enhancementTo=result.materialTier*5;
         result.materialDropValue=BossRewardMath.DropValue(result.overkillPercent,result.initialAccuracy,victory,Balance,Balance.MaterialBase(CurrentMap));
-        result.guaranteedMaterials=Math.Floor(result.materialDropValue/100);
-        result.extraMaterialProbability=result.materialDropValue%100;
+        result.guaranteedMaterials=0; // Legacy fields retained, never used to grant multiple materials.
+        result.extraMaterialProbability=result.materialDropValue;
         string key="WordBeatQuest.BossResult.v1."+result.challengeId;
         // Future grants can use the same challenge ID as their idempotency key.
         if(!PlayerPrefs.HasKey(key))
-        {PlayerPrefs.SetString(key,JsonUtility.ToJson(result));PlayerPrefs.Save();}
+        {
+            result.materialRewardVersion=1;
+            if(result.victory && result.materialTier>=1 && result.materialTier<=10 && !string.IsNullOrWhiteSpace(result.bigMapId))
+            {
+                // Roll once, persist the outcome before inventory delivery. Recovery never rerolls.
+                result.materialRollValue=UnityEngine.Random.value*100.0;
+                result.materialDroppedCount=result.materialDropValue>=100 || result.materialRollValue<result.materialDropValue ? 1 : 0;
+                result.materialRollCompleted=true;
+                GachaSystem.SaveBossMaterialSettlement(result,key);
+            }
+            else {PlayerPrefs.SetString(key,JsonUtility.ToJson(result));PlayerPrefs.Save();}
+        }
         else result=JsonUtility.FromJson<BossBattleResult>(PlayerPrefs.GetString(key));
         bossResultSettled=true;LastBossResult=result;
         BossState=result.victory?BossBattleState.FINISH:BossBattleState.FAILED;
@@ -223,7 +234,18 @@ public partial class WordJudge
     {
         string reason=result.victory?string.Empty:$"失敗理由：{result.failureReason}\n";
         string legacy=result.configurationVersion=="legacy-preserved" ? "\n旧属性スナップショット使用中（題量適配前）" : string.Empty;
-        return reason+$"Boss最大HP：{result.lockedMaxHP:0.##}\n累計有効ダメージ：{result.effectiveDamage:0.##}\n初回正解：{result.initialCorrectCount} / {result.officialQuestionCount}\n初回正答率：{result.initialAccuracy:P0}\nOVERKILL：+{result.overkillPercent:0.#}%\n予想強化素材：{result.guaranteedMaterials:0}個 ＋ {result.extraMaterialProbability:0.#}%（未付与）"+legacy;
+        return reason+$"Boss最大HP：{result.lockedMaxHP:0.##}\n累計有効ダメージ：{result.effectiveDamage:0.##}\n初回正解：{result.initialCorrectCount} / {result.officialQuestionCount}\n初回正答率：{result.initialAccuracy:P0}\nOVERKILL：+{result.overkillPercent:0.#}%\n素材ドロップ率：{result.materialDropValue:0.#}%\n{BossMaterialResultText(result)}"+legacy;
+    }
+    private string BossMaterialResultText(BossBattleResult result)
+    {
+        if(!result.victory)return "強化素材：0個";
+        if(result.materialRewardVersion!=1)return "旧結算：素材付与なし";
+        if(!result.materialRollCompleted)return "素材の設定を確認してください。";
+        int count=gachaSystem!=null?gachaSystem.GetClaimedBossMaterial(result.challengeId):-1;
+        string name=gachaSystem!=null?gachaSystem.GetMaterialName(result.bigMapId):"強化石";
+        string chapter=gachaSystem!=null?gachaSystem.Economy.GetMaterialChapterName(result.bigMapId):$"第{result.materialTier}章";
+        long owned=gachaSystem!=null?gachaSystem.GetMaterialCount(result.bigMapId):0;
+        return $"所属大マップ：{chapter}\n{name}："+(count>=0?$"今回 {count}個 ／ 所持 {owned}個":"保存待ち（再起動時に再試行）");
     }
     private readonly List<Graphic> battleGraphicsHiddenForResult=new List<Graphic>();
     private bool inputHiddenForResult, inputWasInteractable;

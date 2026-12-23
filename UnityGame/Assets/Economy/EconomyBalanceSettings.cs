@@ -15,6 +15,7 @@ namespace WordRpg.Economy
         [Serializable] public class MapIncome
         {
             public string bigMapId;
+            public string materialName,chapterName;
             [Range(1,10)] public int bigMapOrder=1;
             public double idealTotalHourlyIncome=1500, targetBattleIncome=1319;
             [Tooltip("Enabled: Target Battle Income / map 1 target. Disable to use Manual Multiplier.")]
@@ -40,11 +41,40 @@ namespace WordRpg.Economy
         [Header("GACHA価格")]
         [Min(0)] public int gachaPrice=100;
         [Header("装備分解価格（接口のみ）")]
-        [Min(0)] public int dismantleR=10, dismantleSR=30, dismantleSSR=100;
+        [Min(0)] public int dismantleR=10, dismantleSR=30, dismantleSSR=100, dismantleN=0;
         [Header("装備強化費用（接口のみ）")]
         [Min(0)] public int baseEnhancementCost=10, enhancementCostPerLevel=2;
         [Min(1)] public int maxEnhancementLevel=50;
+        public int[] enhancementMaterialCosts = {2,2,3,4,5};
+        public int GetEnhancementMaterialCost(int targetLevel)
+        {
+            if(targetLevel<1 || targetLevel>Math.Min(50,maxEnhancementLevel) || enhancementMaterialCosts==null || enhancementMaterialCosts.Length!=5)return 0;
+            return Math.Max(0,enhancementMaterialCosts[(targetLevel-1)%5]);
+        }
 
+        public MapIncome GetMaterialDefinition(int chapter)
+        {
+            var definition=chapter>=1 && chapter<=10?maps.Find(m=>m!=null && m.bigMapOrder==chapter):null;
+            if(definition!=null && !string.IsNullOrWhiteSpace(definition.bigMapId) &&
+                maps.FindAll(m=>m!=null && m.bigMapId==definition.bigMapId).Count!=1)return null;
+            return definition;
+        }
+        public MapIncome GetMaterialDefinition(string bigMapId)
+        {
+            if(string.IsNullOrWhiteSpace(bigMapId))return null;
+            var matches=maps.FindAll(m=>m!=null && m.bigMapId==bigMapId);
+            return matches.Count==1?matches[0]:null;
+        }
+        public string GetMaterialDisplayName(string bigMapId)
+        {
+            var definition=GetMaterialDefinition(bigMapId);
+            return definition==null?"未設定の強化石":string.IsNullOrWhiteSpace(definition.materialName)?$"第{definition.bigMapOrder}章の強化石":definition.materialName;
+        }
+        public string GetMaterialChapterName(string bigMapId)
+        {
+            var definition=GetMaterialDefinition(bigMapId);
+            return definition==null?"未設定":string.IsNullOrWhiteSpace(definition.chapterName)?$"第{definition.bigMapOrder}章":definition.chapterName;
+        }
         public double MapMultiplier(WordJudge.MapDefinition stage)
         {
             if(stage==null)return 1;
@@ -67,7 +97,7 @@ namespace WordRpg.Economy
         }
         public int GetDismantlePrice(GachaSystem.Rarity rarity)
         {
-            int price=rarity==GachaSystem.Rarity.R?dismantleR:rarity==GachaSystem.Rarity.SR?dismantleSR:rarity==GachaSystem.Rarity.SSR?dismantleSSR:0;
+            int price=rarity==GachaSystem.Rarity.R?dismantleR:rarity==GachaSystem.Rarity.SR?dismantleSR:rarity==GachaSystem.Rarity.SSR?dismantleSSR:rarity==GachaSystem.Rarity.N?dismantleN:0;
             return Math.Min(Math.Max(0,gachaPrice),Math.Max(0,price));
         }
         public long GetEnhancementGoldCost(int targetLevel)

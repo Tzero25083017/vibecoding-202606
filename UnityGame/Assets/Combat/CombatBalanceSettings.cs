@@ -58,7 +58,7 @@ namespace WordRpg.Combat
                 +Math.Min(Math.Max(0,x-a),b-a)*Math.Max(0,c.overkillRates.y)
                 +Math.Min(Math.Max(0,x-b),d-b)*Math.Max(0,c.overkillRates.z)
                 +Math.Max(0,x-d)*Math.Max(0,c.overkillRates.w);
-            return (Math.Max(0,baseValue ?? c.baseMaterialValue)+bonus)*Math.Max(0,Math.Min(1,initialAccuracy));
+            return Math.Max(0,Math.Min(100,(Math.Max(0,baseValue ?? c.baseMaterialValue)+bonus)*Math.Max(0,Math.Min(1,initialAccuracy))));
         }
     }
 
@@ -68,6 +68,9 @@ namespace WordRpg.Combat
     {
         public string challengeId,stageId,bigMapId,configurationVersion;
         public string failureReason; // Additive result field; old records remain readable.
+        public int materialRewardVersion,materialDroppedCount;
+        public bool materialRollCompleted;
+        public double materialRollValue;
         public WordJudge.LearningLanguage language;
         public bool victory,firstClear,correctionComplete;
         public double lockedMaxHP,effectiveDamage,overkillPercent,initialAccuracy,materialDropValue,guaranteedMaterials,extraMaterialProbability;

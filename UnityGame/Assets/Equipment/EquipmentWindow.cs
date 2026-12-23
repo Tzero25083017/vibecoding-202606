@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -10,7 +10,7 @@ using WordRpg.EquipmentData;
 namespace WordRpg.EquipmentUI
 {
     /// <summary>Menu-only equipment view; inventory ownership and saving stay in GachaSystem.</summary>
-    public sealed class EquipmentWindow : MonoBehaviour
+    public sealed partial class EquipmentWindow : MonoBehaviour
     {
         private OpeningManager menu;
         private GachaSystem model;
@@ -48,6 +48,7 @@ namespace WordRpg.EquipmentUI
             var reference = menu.menuUI.GetComponentInChildren<TMP_Text>(true);
             font = system.uiFont != null ? system.uiFont : reference != null ? reference.font : TMP_Settings.defaultFontAsset;
             var game = menu.gameRoot.GetComponentInChildren<WordJudge>(true);
+            upgradeProgressSource=game;
             player = game != null ? game.playerAttack : null;
             magic = player != null ? player.GetComponent<MagicEquipmentBridge>() : null;
             if (player != null && player.characterPresentation != null && player.characterPresentation.animations != null)
@@ -138,6 +139,7 @@ namespace WordRpg.EquipmentUI
         public void Show()
         {
             if (!initialized || !model.IsInitialized || menu.gameRoot.activeInHierarchy) return;
+            if(upgradeProgressSource!=null)upgradeProgressSource.RefreshSharedEconomicProgress();
             if (root == null) BuildWindow();
             menu.menuUI.SetActive(false); root.SetActive(true); root.transform.SetAsLastSibling();
             Refresh();
@@ -145,6 +147,7 @@ namespace WordRpg.EquipmentUI
 
         public void Hide(bool returnToMenu)
         {
+            CancelEnhancementConfirmation();CloseMaterialInventory();
             if (root != null) root.SetActive(false);
             if (returnToMenu && menu != null) menu.ReturnToMenuFromEquipment();
         }
@@ -228,7 +231,9 @@ namespace WordRpg.EquipmentUI
             }
             equipButton=MakeButton(detail,"Equip","装備する",new Vector2(16,493),new Vector2(318,48),EquipSelected);
             removeButton=MakeButton(detail,"Unequip","装備を外す",new Vector2(16,553),new Vector2(318,48),UnequipSelected);
-            Label(right,"装備は対応する部位にのみ装着できます。\nSPDは通常戦闘の速度には影響しません。",new Vector2(12,719),new Vector2(908,60),18);
+            BuildEquipmentUpgradeUI(detail);
+            MakeButton(right,"OpenEnhancement","強化・分解",new Vector2(12,710),new Vector2(264,46),FocusEquipmentUpgrade);
+            MakeButton(right,"OpenMaterials","強化素材",new Vector2(294,710),new Vector2(264,46),ShowMaterialInventory);
             root.SetActive(false);
         }
 
@@ -280,7 +285,7 @@ namespace WordRpg.EquipmentUI
                 if(index==selected)button.GetComponent<Image>().color=new Color(.29f,.22f,.38f);
             }
             gridMessage.text=visible==0?"この部位の装備はありません。":"";
-            LayoutRebuilder.MarkLayoutForRebuild(grid); RefreshDetails(); UpdatePreview();
+            LayoutRebuilder.MarkLayoutForRebuild(grid); RefreshDetails(); UpdatePreview(); RefreshMaterialInventory();
         }
 
         private void SelectSlot(GachaSystem.EquipmentSlot slot)
@@ -298,7 +303,7 @@ namespace WordRpg.EquipmentUI
                 detailText.text=selected<0 && filter>=0?$"{GachaSystem.SlotName((GachaSystem.EquipmentSlot)filter)}\n\n装備を選択してください。":"装備を選択してください。";
                 detailIcon.gameObject.SetActive(false);
                 comparisonPanel.SetActive(false);itemStatsPanel.SetActive(false);
-                equipButton.interactable=removeButton.interactable=false;return;
+                equipButton.interactable=removeButton.interactable=false;RefreshEquipmentUpgradeDetails();return;
             }
             detailIcon.gameObject.SetActive(true);EquipmentImages.Set(detailIcon,Icon(item));
             RarityVisualEffect.Bind(detailIcon.transform,item.rarity,true);
@@ -306,15 +311,16 @@ namespace WordRpg.EquipmentUI
             bool worn=model.GetEquippedIndex(item.slot)==selected;selectedSlot=item.slot;
             CombatStats before=model.FinalStats,after=worn?model.PreviewUnequip(item.slot):model.PreviewEquip(selected);
             string special=item.slot==GachaSystem.EquipmentSlot.Necklace?"\n特殊効果："+(string.IsNullOrWhiteSpace(item.specialEffectDescription)?"未設定":item.specialEffectDescription):"";
-            detailText.text=$"<color=#{ColorUtility.ToHtmlStringRGB(RarityColor(item.rarity))}>[{GachaSystem.RarityLabel(item.rarity)}] {GachaSystem.GetEquipmentName(item)}</color>\n部位：{GachaSystem.SlotName(item.slot)}"+(worn?"（装備中）":"")+
+            detailText.text=$"<color=#{ColorUtility.ToHtmlStringRGB(RarityColor(item.rarity))}>[{GachaSystem.RarityLabel(item.rarity)}] {GachaSystem.GetEquipmentName(item)} +{item.enhancementLevel}</color>\n部位：{GachaSystem.SlotName(item.slot)}"+(worn?"（装備中）":"")+(item.isLocked?"（ロック中）":"")+
                 special;
-            int[] bonuses={item.atk,item.def,item.maxHp,item.spd};
+            int[] bonuses=CombatStats.EquipmentBonuses(item);
             for(int i=0;i<4;i++)itemValues[i].text=(bonuses[i]>=0?"+":"")+bonuses[i];
             comparisonValues[0].text=Delta(before.ATK,after.ATK);
             comparisonValues[1].text=Delta(before.DEF,after.DEF);
             comparisonValues[2].text=Delta(before.MaxHP,after.MaxHP);
             comparisonValues[3].text=Delta(before.SPD,after.SPD);
             equipButton.interactable=!worn && GachaSystem.IsActiveSlot(item.slot);removeButton.interactable=worn;
+            RefreshEquipmentUpgradeDetails();
         }
         private static string Delta(int before,int after)
         {
