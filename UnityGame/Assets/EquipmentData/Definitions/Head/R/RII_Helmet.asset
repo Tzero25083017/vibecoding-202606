@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b13383bf36ac4da9a225cf76ea690198, type: 3}
+  m_Name: RII_Helmet
+  m_EditorClassIdentifier:
+  equipmentId: "RII_Helmet"
+  equipmentName: "R II Helmet"
+  slot: 1
+  rarity: 1
+  iconSprite: {fileID: 0}
+  equippedSprite: {fileID: 0}
+  availableInGacha: 1
+  atk: 0
+  maxAtk: 0
+  def: 5
+  maxDef: 5
+  hp: 10
+  maxHP: 10
+  spd: 0
+  maxSpd: 0
+  appearanceId: RII_Helmet
+  attackEffectId: RII_Helmet
+  specialEffectId: 
+  specialEffectDescription: 
